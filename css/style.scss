@@ -1,6 +1,84 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    user-select: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.slider {
+  height: 1e2vh;
+  position: relative;
+  overflow: hidden;
+  .big {
+    width: 500%;
+    height: 100%;
+    display: flex;
+    position: relative;
+    transition: 0.5s;
+    left: 0;
+    .item {
+      width: 100%;
+      height: 100%;
+      img {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+  .btn {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    background-color: #fff;
+    font: bold 25px sans-serif;
+    padding: 0 20px 5px 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+    cursor: pointer;
+    animation: btn 1s infinite;
+    box-shadow: 0 0 15px #000;
+    &:hover {
+      background-color: #393939;
+      color: #fff;
+    }
+  }
+  .btn.prev {
+    left: 3%;
+    --pos: -10px;
+  }
+  .btn.next {
+    right: 3%;
+    --pos: 10px;
+  }
+  .radio {
+    position: absolute;
+    bottom: 5%;
+    width: 100%;
+    left: 0;
+    text-align: center;
+    input {
+      width: 55px;
+      height: 25px;
+      cursor: pointer;
+      margin: 0 5px;
+      appearance: none;
+      background-color: #fff;
+      border-radius: 10px;
+      transition: 0.5s;
+      &:checked {
+        box-shadow: inset 0 0 15px #018b23, inset 0 0 10px #018b23;
+      }
+    }
+  }
+}
+
+@keyframes btn {
+  50% {
+    translate: var(--pos) -50%;
+  }
 }

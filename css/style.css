@@ -5,4 +5,85 @@
   -webkit-user-select: none;
      -moz-user-select: none;
           user-select: none;
+}
+
+img {
+  max-width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.slider {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+.slider .big {
+  width: 500%;
+  height: 100%;
+  display: flex;
+  position: relative;
+  transition: 0.5s;
+  left: 0;
+}
+.slider .big .item {
+  width: 100%;
+  height: 100%;
+}
+.slider .big .item img {
+  width: 100%;
+  height: 100%;
+}
+.slider .btn {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  background-color: #fff;
+  font: bold 25px sans-serif;
+  padding: 0 20px 5px 20px;
+  border-radius: 10px;
+  transition: 0.3s;
+  cursor: pointer;
+  animation: btn 1s infinite;
+  box-shadow: 0 0 15px #000;
+}
+.slider .btn:hover {
+  background-color: #393939;
+  color: #fff;
+}
+.slider .btn.prev {
+  left: 3%;
+  --pos: -10px;
+}
+.slider .btn.next {
+  right: 3%;
+  --pos: 10px;
+}
+.slider .radio {
+  position: absolute;
+  bottom: 5%;
+  width: 100%;
+  left: 0;
+  text-align: center;
+}
+.slider .radio input {
+  width: 55px;
+  height: 25px;
+  cursor: pointer;
+  margin: 0 5px;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  background-color: #fff;
+  border-radius: 10px;
+  transition: 0.5s;
+}
+.slider .radio input:checked {
+  box-shadow: inset 0 0 15px #018b23, inset 0 0 10px #018b23;
+}
+
+@keyframes btn {
+  50% {
+    translate: var(--pos) -50%;
+  }
 }/*# sourceMappingURL=style.css.map */
